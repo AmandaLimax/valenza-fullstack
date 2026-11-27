@@ -1,0 +1,22 @@
+# Ambiente local: MySQL + API. Na AWS, a API usa o RDS (variáveis do .env).
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: valenza
+      MYSQL_DATABASE: valenza_pi
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d:ro
+  api:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:mysql://db:3306/valenza_pi?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
+      DB_USERNAME: root
+      DB_PASSWORD: valenza
+      CORS_ORIGINS: http://localhost:5173,http://localhost:4173
+    ports:
+      - "8080:8080"

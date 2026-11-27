@@ -1,0 +1,3 @@
+- Frontend in JavaScript/JSX (React + TanStack Router), no TypeScript.
+- All data comes from the Spring Boot REST API (`src/lib/api.js`, base URL in `VITE_API_URL`). Do not reintroduce demo data or localStorage persistence for records.
+- Keep API mapping and calculations in `src/lib/valenza.js`, separate from screens.
